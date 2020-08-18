@@ -1,1 +1,1 @@
-You should run Preaction CMS behind a reverse-proxy such as Nginx. See [NGINX Configuration](NGINX-Configuration.md) for configuration examples.
+You should run Preaction CMS behind a reverse-proxy such as Nginx. See [[NGINX Configuration|NGINX-Configuration]] for configuration examples.
