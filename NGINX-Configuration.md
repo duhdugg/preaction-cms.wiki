@@ -1,5 +1,3 @@
-# Nginx Configuration for Preaction CMS
-
 These location blocks are what you need to run Preaction CMS on a production server behind an Nginx reverse proxy.
 This example assumes that Preaction CMS is running on the default port of 8999 and has been cloned to the path: `/var/www/preaction-cms`
 
