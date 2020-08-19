@@ -25,7 +25,7 @@ location /uploads {
 ```
 
 If you need Preaction CMS to run behind a subpath on your server, you should do something such as the following.
-This example makes the same assumptions as above, in addition to the `PREACTION_ROOT` environment variable being set to `/example`.
+This example makes the same assumptions as above, in addition to the `CMS_ROOT` environment variable being set to `/example`.
 
 ```
 location /example {
