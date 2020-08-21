@@ -1,49 +1,15 @@
-These location blocks are what you need to run Preaction CMS on a production server behind an Nginx reverse proxy.
-This example assumes that Preaction CMS is running on the default port of 8999 and has been cloned to the path: `/var/www/preaction-cms`
+See the following file: [examples/nginx.conf](https://github.com/duhdugg/preaction-cms/blob/master/examples/nginx.conf).
 
-The first block tells Nginx to pass requests to the application.
-The second and third blocks are necessary to serve static and uploaded files via Nginx, which performs better than ExpressJS static middleware.
+This file can be used as a starting template for your nginx config.
+Note that it does not get into all the specifics of Nginx. For that, you would need to consult the [Nginx documentation](https://nginx.org/en/docs/), and/or your operating system's documentation for Nginx.
 
-```
-location / {
-  proxy_pass http://localhost:8999;
-  proxy_set_header Host $host;
-  proxy_cache_bypass $http_upgrade;
-}
+* [Arch: Nginx](https://wiki.archlinux.org/index.php/Nginx)
+* [Debian: Nginx](https://wiki.debian.org/Nginx)
+* [Fedora: Nginx](https://fedoraproject.org/wiki/Nginx)
+* [Ubuntu: Install and configure Nginx](https://ubuntu.com/tutorials/install-and-configure-nginx)
 
-location /static {
-  rewrite /static/(.*)$ /$1 break;
-  proxy_cache_bypass 1;
-  root /var/www/preaction-cms/build/static;
-}
+You may wish to run Preaction CMS within a subpath on your server. For that, you should consult this file: [examples/nginx-nonempty-root.conf](https://github.com/duhdugg/preaction-cms/blob/master/examples/nginx-nonempty-root.conf)
 
-location /uploads {
-  rewrite /uploads/(.*)$ /$1 break;
-  proxy_cache_bypass 1;
-  root /var/www/preaction-cms/uploads;
-}
-```
+Reminder: The client for Preaction CMS needs to be re-built if you are serving from a subpath, using `PUBLIC_URL=/cms yarn build`
 
-If you need Preaction CMS to run behind a subpath on your server, you should do something such as the following.
-This example makes the same assumptions as above, in addition to the `CMS_ROOT` environment variable being set to `/example`.
-
-```
-location /example {
-  rewrite ^/example/(.*)$ /$1 break;
-  proxy_pass http://localhost:8999;
-  proxy_set_header Host $host;
-  proxy_cache_bypass $http_upgrade;
-}
-
-location /example/static {
-  rewrite /example/static/(.*)$ /$1 break;
-  proxy_cache_bypass 1;
-  root /var/www/preaction-cms/build/static;
-}
-
-location /example/uploads {
-  rewrite /example/uploads/(.*)$ /$1 break;
-  proxy_cache_bypass 1;
-  root /var/www/preaction-cms/uploads;
-}
-```
+[Check here for instructions on how to setup HTTPS using Certbot](https://certbot.eff.org/instructions).
