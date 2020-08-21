@@ -1,25 +1,19 @@
 ### Development Scripts
 
-run the server with automatic reloading of server-side code:
-
+run the server with automatic reloading of server-side code:  
 `yarn dev-server`
 
-apply prettier requirements to source:
-
+apply prettier requirements to source:  
 `yarn makeover`
 
-run tests:
-
+run tests:  
 `yarn test`
 
-run server with nodejs inspection:
-
+run server with nodejs inspection:  
 `yarn start-inspect`
 
-run server with nodejs profiling:
-
+run server with nodejs profiling:  
 `yarn start-profile`
 
-start the react development server for automatic client-side code reloading:
-
+start the react development server for automatic client-side code reloading:  
 `yarn dev-client`
