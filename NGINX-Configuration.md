@@ -8,8 +8,7 @@ Note that it does not get into all the specifics of Nginx. For that, you would n
 * [Fedora: Nginx](https://fedoraproject.org/wiki/Nginx)
 * [Ubuntu: Install and configure Nginx](https://ubuntu.com/tutorials/install-and-configure-nginx)
 
-You may wish to run Preaction CMS within a subpath on your server. For that, you should consult this file: [examples/nginx-nonempty-root.conf](https://github.com/duhdugg/preaction-cms/blob/master/examples/nginx-nonempty-root.conf)
-
-Reminder: The client for Preaction CMS needs to be re-built if you are serving from a subpath, using `PUBLIC_URL=/cms yarn build`
+You may wish to run Preaction CMS within a subpath on your server. You should consult [examples/nginx-nonempty-root.conf](https://github.com/duhdugg/preaction-cms/blob/master/examples/nginx-nonempty-root.conf) to see how to rewrite the routes needed. The client for Preaction CMS needs to be re-built if you are serving from a subpath, using the following to work with this example:  
+`PUBLIC_URL=/cms yarn build`
 
 [Check here for instructions on how to setup HTTPS using Certbot](https://certbot.eff.org/instructions).
