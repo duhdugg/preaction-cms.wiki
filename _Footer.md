@@ -1,0 +1,1 @@
+Copyright &copy; 2018-2020 Doug Elkin. All rights reserved.
