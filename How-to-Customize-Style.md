@@ -38,3 +38,7 @@ body[className*='path-foobar-'] {
   background-color: #ccc;
 }
 ```
+
+## Favicon
+
+To add a favicon, you should put your icon files at `public/icon/icon.svg` and `public/icon/icon.png`. If both are present, the svg will be preferred by browsers which support it. You will need to run `yarn build` after updating these icon files.
