@@ -1,8 +1,8 @@
 You can extend Preaction CMS in the following ways:
 
-- Server-Side Middleware Extensions
-- Client-Side Block Extensions
-- Client-Side Menu Extensions
+- [Server-Side Middleware Extensions](#server-side-middleware-extensions)
+- [Client-Side Block Extensions](#client-side-block-extensions)
+- [Client-Side Menu Extensions](#client-side-menu-extensions)
 
 ## Server-Side Middleware Extensions
 
