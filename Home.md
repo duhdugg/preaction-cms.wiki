@@ -9,3 +9,4 @@ Welcome to the Preaction CMS wiki!
   - [[Running on Systemd|Running-on-Systemd]]
 - [[Development|Development]]
 - [[How to Customize Style|How-to-Customize-Style]]
+- [[How to Develop Extensions|How-to-Develop-Extensions]]
