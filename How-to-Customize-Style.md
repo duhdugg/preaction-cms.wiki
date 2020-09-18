@@ -1,0 +1,40 @@
+After running `yarn build` or `yarn dev-client` for the first time, a copy of `src/style/index.template.js` will be created at `src/style/index.js`. You can edit this file to customize styling.
+
+By default, the file looks like this:
+
+```
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'react-quill/dist/quill.bubble.css'
+import 'react-quill/dist/quill.snow.css'
+import './cms.css'
+```
+
+You can replace the Bootstrap and/or Quill themes with your own files. You can also import more CSS files.
+
+Once your edits have been made, rebuild the client with `yarn build`.
+
+## Path-Specific Styles
+
+The `body` element will always have a class which reflects the current path. For example, navigating to /foobar/one/ will give the `body` element a class of `path-foobar-one-`. You can use this to create page-specific styles.
+
+### Example
+
+You can use wildcard attribute selectors to apply styles to a path, and all of its subpaths. Let's say you want a grey background for all pages under `/foobar/`. This may include `/foobar/`, `/foobar/one/`, `/foobar/one/alpha/`, `/foobar/two/`, etc.
+
+Your `src/style/index.js` file may look like this:
+
+```
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'react-quill/dist/quill.bubble.css'
+import 'react-quill/dist/quill.snow.css'
+import './cms.css'
+import './foobar-pages.css'
+```
+
+In this example, we create a new file at `src/style/foobar-pages.css`, which looks like this:
+
+```css
+body[className*='path-foobar-'] {
+  background-color: #ccc;
+}
+```
