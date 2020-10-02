@@ -6,10 +6,10 @@ By default, the file looks like this:
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'react-quill/dist/quill.bubble.css'
 import 'react-quill/dist/quill.snow.css'
-import './cms.css'
+import './cms.scss'
 ```
 
-You can replace the Bootstrap and/or Quill themes with your own files. You can also import more CSS files.
+You can replace the Bootstrap and/or Quill themes with your own files. You can also import more CSS, SCSS, and/or SASS files.
 
 Once your edits have been made, rebuild the client with `yarn build`.
 
@@ -27,7 +27,7 @@ Your `src/style/index.js` file may look like this:
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'react-quill/dist/quill.bubble.css'
 import 'react-quill/dist/quill.snow.css'
-import './cms.css'
+import './cms.scss'
 import './foobar-pages.css'
 ```
 
