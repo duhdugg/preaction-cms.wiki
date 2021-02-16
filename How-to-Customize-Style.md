@@ -13,7 +13,7 @@ You can replace the Bootstrap and/or Quill themes with your own files. You can a
 
 Once your edits have been made, rebuild the client with `yarn build`.
 
-## Path-Specific Styles
+### Path-Specific Styles
 
 The `body` element will always have a class which reflects the current path. For example, navigating to /foobar/one/ will give the `body` element a class of `path-foobar-one-`. You can use this to create page-specific styles.
 
@@ -39,6 +39,10 @@ body[className*='path-foobar-'] {
 }
 ```
 
-## Favicon
+### Favicon
 
 To add a favicon, you should put your icon files at `public/icon/icon.svg` and `public/icon/icon.png`. If both are present, the svg will be preferred by browsers which support it. You will need to run `yarn build` after updating these icon files.
+
+### Tracking Changes
+
+You may wish to remove or modify `src/style/.gitignore` and/or `public/icon/.gitignore` in your fork or local branch after customizing the style or icon.

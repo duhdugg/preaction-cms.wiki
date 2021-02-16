@@ -17,3 +17,7 @@ run server with nodejs profiling:
 
 start the react development server for automatic client-side code reloading:  
 `yarn dev-client`
+
+### Contributing
+
+Pull requests are welcome at https://github.com/duhdugg/preaction-cms/pulls
