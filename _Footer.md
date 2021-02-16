@@ -1,1 +1,1 @@
-Copyright &copy; 2018-2020 Doug Elkin. All rights reserved.
+Copyright &copy; 2018-2021 Doug Elkin. All rights reserved.
