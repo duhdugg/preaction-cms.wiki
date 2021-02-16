@@ -1,5 +1,7 @@
 Welcome to the Preaction CMS wiki!
 
+Preaction CMS is a barebones, extendable Content Management System built on top of simple JavaScript libraries. It is intended to be friendly to users, administrators, and developers.
+
 ## Topics
 
 - [[Installation|Installation]]
