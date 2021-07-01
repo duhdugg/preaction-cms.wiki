@@ -2,12 +2,14 @@ After running `yarn build`, `yarn dev-client`, or `yarn init-client` for the fir
 
 By default, the file looks like this:
 
-```
+```javascript
 const ssr = typeof window === 'undefined'
 if (!ssr) {
-  // require('./custom.scss')
+  // import("./custom.scss")
 }
 ```
+
+You can use dynamic imports to any css or scss file. To ensure that server-side rendering works, you should only import when the window global is not undefined.
 
 If you would like to replace the default Bootstrap or Quill themes with your own version, you will need to edit `src/style/base.js` instead.
 
@@ -23,10 +25,10 @@ You can use wildcard attribute selectors to apply styles to a path, and all of i
 
 Your `src/style/index.js` file may look like this:
 
-```
+```javascript
 const ssr = typeof window === 'undefined'
 if (!ssr) {
-  require('./foobar-pages.scss')
+  import('./foobar-pages.scss')
 }
 ```
 
