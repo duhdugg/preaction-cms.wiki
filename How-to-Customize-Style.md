@@ -1,15 +1,15 @@
-After running `yarn build` or `yarn dev-client` for the first time, a copy of `src/style/index.template.js` will be created at `src/style/index.js`. You can edit this file to customize styling.
+After running `yarn build`, `yarn dev-client`, or `yarn init-client` for the first time, a copy of `src/style/custom.template.js` will be created at `src/style/custom.js`. You can edit this file to import your own css or scss files.
 
 By default, the file looks like this:
 
 ```
-import 'bootstrap/dist/css/bootstrap.min.css'
-import 'react-quill/dist/quill.bubble.css'
-import 'react-quill/dist/quill.snow.css'
-import './cms.scss'
+const ssr = typeof window === 'undefined'
+if (!ssr) {
+  // require('./custom.scss')
+}
 ```
 
-You can replace the Bootstrap and/or Quill themes with your own files. You can also import more CSS, SCSS, and/or SASS files.
+If you would like to replace the default Bootstrap or Quill themes with your own version, you will need to edit `src/style/base.js` instead.
 
 Once your edits have been made, rebuild the client with `yarn build`.
 
@@ -24,20 +24,23 @@ You can use wildcard attribute selectors to apply styles to a path, and all of i
 Your `src/style/index.js` file may look like this:
 
 ```
-import 'bootstrap/dist/css/bootstrap.min.css'
-import 'react-quill/dist/quill.bubble.css'
-import 'react-quill/dist/quill.snow.css'
-import './cms.scss'
-import './foobar-pages.css'
+const ssr = typeof window === 'undefined'
+if (!ssr) {
+  require('./foobar-pages.scss')
+}
 ```
 
-In this example, we create a new file at `src/style/foobar-pages.css`, which looks like this:
+In this example, we create a new file at `src/style/foobar-pages.scss`, which looks like this:
 
 ```css
 body[className*='path-foobar-'] {
-  background-color: #ccc;
+  a {
+    font-weight: bold;
+  }
 }
 ```
+
+In the example above, every page under the `/foobar/` path will have bold links.
 
 ### Favicon
 
