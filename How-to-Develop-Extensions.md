@@ -38,9 +38,10 @@ Let's say you've decided to use the "Social Badge" extension from the link above
 
 ```js
 import SocialBadge from './preactioncms-blockext-socialbadge.esm.js'
+const allowedReferrers = []
 const blockExtensions = { SocialBadge }
 const menuExtensions = {}
-export { blockExtensions, menuExtensions }
+export { allowedReferrers, blockExtensions, menuExtensions }
 ```
 
 After your `src/ext/index.js` file is updated, run `yarn build`.
@@ -64,9 +65,10 @@ const SocialBadge = loadable(
 // otherwise, this information will be blank until the component has loaded
 SocialBadge.extensionType = 'block'
 SocialBadge.label = 'Social Badges'
+const allowedReferrers = []
 const blockExtensions = { SocialBadge }
 const menuExtensions = {}
-export { blockExtensions, menuExtensions }
+export { allowedReferrers, blockExtensions, menuExtensions }
 ```
 
 Note: the above example also uses React to render a fallback (in this case, the `Spinner` component from `@preaction/bootstrap-clips`), although this is not required.
@@ -121,9 +123,10 @@ To use this extension, your `src/ext/index.js` file should look like the followi
 
 ```js
 import { example } from './menuext-example.js'
+const allowedReferrers = []
 const blockExtensions = {}
 const menuExtensions = { example }
-export { blockExtensions, menuExtensions }
+export { allowedReferrers, blockExtensions, menuExtensions }
 ```
 
 ### Tracking Changes
