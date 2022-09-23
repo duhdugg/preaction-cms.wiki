@@ -34,11 +34,17 @@ Take a look at the following examples to see extensions that meet these requirem
 
 #### Example
 
-Let's say you've decided to use the "Social Badge" extension from the link above in your Preaction CMS instance. You've cloned the repo, installed its dependencies, and compiled the extension using the build script from the package. You should have a `preactioncms-blockext-socialbadge.esm.js` file. This is the file you need to import into your `src/ext/index.js` file, which should now look like this:
+Let's say you've decided to use the "Social Badge" extension from the link above in your Preaction CMS instance. You've cloned the repo, installed its dependencies, and compiled the extension using the build script from the package. You should have a `preactioncms-blockext-socialbadge.esm.js` file and a `preactioncms-blockext-socialbadge-settings.esm.js` file. These are the files you need to import into your `src/ext/index.js` file, which should now look like this:
 
 ```js
 import SocialBadge from './preactioncms-blockext-socialbadge.esm.js'
+import SocialBadgeSettings from './preactioncms-blockext-socialbadge-settings.esm.js'
 const allowedReferrers = []
+// Unless the extension is a single module with the Settings component already assigned,
+// the settings component needs to be assigned to the extension component.
+// The decision to separate your component from its settings counterpart makes
+// more sense when you do code-splitting (see next example below).
+SocialBadge.Settings = SocialBadgeSettings
 const blockExtensions = { SocialBadge }
 const menuExtensions = {}
 export { allowedReferrers, blockExtensions, menuExtensions }
@@ -48,25 +54,43 @@ After your `src/ext/index.js` file is updated, run `yarn build`.
 
 You should be mindful of how each client-side extension impacts the bundle size when running `yarn build`. You can run `yarn analyze` to visualize this impact. If you notice that modules from the `node_modules` directory of the _extension_ are being packaged into your client bundle, try removing that node_modules directory from the extension's project folder after building it, and before running `yarn build` on Preaction CMS.
 
-You may also wish to do code-splitting on your block extensions to keep your core bundle to a minimum, where the extension will be loaded as a separate JS file only when a page is rendered which uses it. In this case, you can use the `@loadable/component` library in `src/ext/index.js` as follows:
+You may also wish to do code-splitting on your block extensions to keep your core bundle to a minimum, where the extension will be loaded as a separate JS file only when a page is rendered which uses it. In this case, you can use the `React.lazy` API as follows:
 
 ```jsx
-import React from 'react'
-import loadable from '@loadable/component'
+import React, { Suspense } from 'react'
 import { Spinner } from '@preaction/bootstrap-clips'
-const SocialBadge = loadable(
-  () => import('./preactioncms-blockext-socialbadge.esm.js'),
-  {
-    resolveComponent: (module) => module.SocialBadge,
-    fallback: <Spinner />,
-  }
+const SocialBadge = React.lazy(() =>
+  import('./preactioncms-blockext-socialbadge.esm.js')
 )
+const SocialBadgeSettings = React.lazy(() =>
+  import('./preactioncms-blockext-socialbadge-settings.esm.js')
+)
+const allowedReferrers = []
+const blockExtensions = {
+  SocialBadge: function (props) {
+    return (
+      <Suspense fallback={<Spinner size={3.25} />}>
+        <SocialBadge {...props} />
+      </Suspense>
+    )
+  },
+}
+const blockExtensionSettings = {
+  SocialBadgeSettings: function (props) {
+    return (
+      <Suspense fallback={<Spinner size={3.25} />}>
+        <SocialBadgeSettings {...props} />
+      </Suspense>
+    )
+  },
+}
 // note: this method requires that you also set the extensionType and label attributes here
 // otherwise, this information will be blank until the component has loaded
-SocialBadge.extensionType = 'block'
-SocialBadge.label = 'Social Badges'
-const allowedReferrers = []
-const blockExtensions = { SocialBadge }
+blockExtensions.SocialBadge.extensionType = 'block'
+blockExtensions.SocialBadge.label = 'Social Badges'
+// the Settings component needs to be tied to the extension component
+blockExtensions.SocialBadge.Settings =
+  blockExtensionSettings.SocialBadgeSettings
 const menuExtensions = {}
 export { allowedReferrers, blockExtensions, menuExtensions }
 ```
