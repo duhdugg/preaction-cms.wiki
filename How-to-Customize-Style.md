@@ -2,7 +2,7 @@ After running `yarn build`, `yarn dev-client`, or `yarn init-client` for the fir
 
 By default, the file looks like this:
 
-```javascript
+```
 const ssr = typeof window === 'undefined'
 if (!ssr) {
   // import("./custom.scss")
@@ -25,7 +25,7 @@ You can use wildcard attribute selectors to apply styles to a path, and all of i
 
 Your `src/style/index.js` file may look like this:
 
-```javascript
+```
 const ssr = typeof window === 'undefined'
 if (!ssr) {
   import('./foobar-pages.scss')
@@ -34,7 +34,7 @@ if (!ssr) {
 
 In this example, we create a new file at `src/style/foobar-pages.scss`, which looks like this:
 
-```css
+```
 body[className*='path-foobar-'] {
   a {
     font-weight: bold;

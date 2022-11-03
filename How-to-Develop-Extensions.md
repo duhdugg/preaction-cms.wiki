@@ -36,7 +36,7 @@ Take a look at the following examples to see extensions that meet these requirem
 
 Let's say you've decided to use the "Social Badge" extension from the link above in your Preaction CMS instance. You've cloned the repo, installed its dependencies, and compiled the extension using the build script from the package. You should have a `preactioncms-blockext-socialbadge.esm.js` file and a `preactioncms-blockext-socialbadge-settings.esm.js` file. These are the files you need to import into your `src/ext/index.js` file, which should now look like this:
 
-```js
+```
 import SocialBadge from './preactioncms-blockext-socialbadge.esm.js'
 import SocialBadgeSettings from './preactioncms-blockext-socialbadge-settings.esm.js'
 const allowedReferrers = []
@@ -56,7 +56,7 @@ You should be mindful of how each client-side extension impacts the bundle size 
 
 You may also wish to do code-splitting on your block extensions to keep your core bundle to a minimum, where the extension will be loaded as a separate JS file only when a page is rendered which uses it. In this case, you can use the `React.lazy` API as follows:
 
-```jsx
+```
 import React, { Suspense } from 'react'
 import { Spinner } from '@preaction/bootstrap-clips'
 const SocialBadge = React.lazy(() =>
@@ -113,7 +113,7 @@ Take a look at the following example to see an extension that meets these requir
 
 Create the following menu extension at `src/ext/menuext-example.js`:
 
-```js
+```
 function example(preaction) {
   return {
     name:
@@ -145,7 +145,7 @@ Note: This is a trivial example, but clicking on this menu item launches a Wikip
 
 To use this extension, your `src/ext/index.js` file should look like the following:
 
-```js
+```
 import { example } from './menuext-example.js'
 const allowedReferrers = []
 const blockExtensions = {}
