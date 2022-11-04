@@ -13,7 +13,7 @@ When starting the server, `lib/ext` scans the `ext` directory for other director
 
 ### Client-Side Block Extensions
 
-By default, Preaction CMS only supports 3 block types: Content, Iframe, and Navigation. You can add more block types by putting them in the `blockExtensions` object in `src/ext/index.js`.
+By default, Preaction CMS only supports 5 block types: Carousel, Content, Iframe, Navigation, and Spacer. You can add more block types by putting them in the `blockExtensions` object in `src/ext/index.js`.
 
 A block extension must meet the following requirements in order to work correctly:
 
